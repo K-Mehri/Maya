@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as UsersIndexRouteImport } from './routes/users/index'
 import { Route as DemoGetIdRouteImport } from './routes/demo/get/$id'
 import { Route as DemoTestIdRouteImport } from './routes/demo/test/$id'
+import { Route as MainHomeIndexRouteImport } from './routes/main/home/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const DemoTestIdRoute = DemoTestIdRouteImport.update({
   path: '/demo/test/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MainHomeIndexRoute = MainHomeIndexRouteImport.update({
+  id: '/main/home/',
+  path: '/main/home/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/users/': typeof UsersIndexRoute
   '/demo/get/$id': typeof DemoGetIdRoute
   '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home/': typeof MainHomeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/users': typeof UsersIndexRoute
   '/demo/get/$id': typeof DemoGetIdRoute
   '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home': typeof MainHomeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,14 +70,33 @@ export interface FileRoutesById {
   '/users/': typeof UsersIndexRoute
   '/demo/get/$id': typeof DemoGetIdRoute
   '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home/': typeof MainHomeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/users/' | '/demo/get/$id' | '/demo/test/$id'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/users/'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/users' | '/demo/get/$id' | '/demo/test/$id'
+  to:
+    | '/'
+    | '/about'
+    | '/users'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home'
   id:
-    '__root__' | '/' | '/about' | '/users/' | '/demo/get/$id' | '/demo/test/$id'
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/users/'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,6 +105,7 @@ export interface RootRouteChildren {
   UsersIndexRoute: typeof UsersIndexRoute
   DemoGetIdRoute: typeof DemoGetIdRoute
   DemoTestIdRoute: typeof DemoTestIdRoute
+  MainHomeIndexRoute: typeof MainHomeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoTestIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/main/home/': {
+      id: '/main/home/'
+      path: '/main/home'
+      fullPath: '/main/home/'
+      preLoaderRoute: typeof MainHomeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -126,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   UsersIndexRoute: UsersIndexRoute,
   DemoGetIdRoute: DemoGetIdRoute,
   DemoTestIdRoute: DemoTestIdRoute,
+  MainHomeIndexRoute: MainHomeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
