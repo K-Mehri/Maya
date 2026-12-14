@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as UsersIndexRouteImport } from './routes/users/index'
+import { Route as DemoGetIdRouteImport } from './routes/demo/get/$id'
+import { Route as DemoTestIdRouteImport } from './routes/demo/test/$id'
+import { Route as MainHomeIndexRouteImport } from './routes/main/home/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +31,81 @@ const UsersIndexRoute = UsersIndexRouteImport.update({
   path: '/users/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoGetIdRoute = DemoGetIdRouteImport.update({
+  id: '/demo/get/$id',
+  path: '/demo/get/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoTestIdRoute = DemoTestIdRouteImport.update({
+  id: '/demo/test/$id',
+  path: '/demo/test/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MainHomeIndexRoute = MainHomeIndexRouteImport.update({
+  id: '/main/home/',
+  path: '/main/home/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/users/': typeof UsersIndexRoute
+  '/demo/get/$id': typeof DemoGetIdRoute
+  '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home/': typeof MainHomeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/users': typeof UsersIndexRoute
+  '/demo/get/$id': typeof DemoGetIdRoute
+  '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home': typeof MainHomeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/users/': typeof UsersIndexRoute
+  '/demo/get/$id': typeof DemoGetIdRoute
+  '/demo/test/$id': typeof DemoTestIdRoute
+  '/main/home/': typeof MainHomeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/users/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/users/'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/users'
-  id: '__root__' | '/' | '/about' | '/users/'
+  to:
+    | '/'
+    | '/about'
+    | '/users'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/users/'
+    | '/demo/get/$id'
+    | '/demo/test/$id'
+    | '/main/home/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   UsersIndexRoute: typeof UsersIndexRoute
+  DemoGetIdRoute: typeof DemoGetIdRoute
+  DemoTestIdRoute: typeof DemoTestIdRoute
+  MainHomeIndexRoute: typeof MainHomeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +131,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UsersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/get/$id': {
+      id: '/demo/get/$id'
+      path: '/demo/get/$id'
+      fullPath: '/demo/get/$id'
+      preLoaderRoute: typeof DemoGetIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/test/$id': {
+      id: '/demo/test/$id'
+      path: '/demo/test/$id'
+      fullPath: '/demo/test/$id'
+      preLoaderRoute: typeof DemoTestIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/main/home/': {
+      id: '/main/home/'
+      path: '/main/home'
+      fullPath: '/main/home/'
+      preLoaderRoute: typeof MainHomeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +159,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   UsersIndexRoute: UsersIndexRoute,
+  DemoGetIdRoute: DemoGetIdRoute,
+  DemoTestIdRoute: DemoTestIdRoute,
+  MainHomeIndexRoute: MainHomeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
